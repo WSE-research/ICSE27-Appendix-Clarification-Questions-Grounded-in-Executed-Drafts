@@ -1,15 +1,15 @@
-"""Candidate figures for the solution paper, in the house style of the paper-figures skill.
+"""Figures for the solution paper. Figure 2 of the paper is f1_question_limit, the others belong
+to earlier drafts.
 
-    cd paper && uv run --with matplotlib --with numpy python figs/make_figures.py [rounds.jsonl]
+    python -I scripts/make_figures.py [rounds.jsonl]
 
-Data (all generated, nothing typed in):
-- ../experiments/paper_assets/official/: the organizers' per-task results and leaderboard of the
-  validation split (docs/data/ of serval-uni-lu/clarification-competition).
-- ../experiments/paper_assets/runs/turns10/: our run of the submitted file with up to ten
-  questions; rounds.jsonl from round_eval.py, results.jsonl from the lab runner. A preview path
-  can be passed as the first argument while the run is still going.
+Data:
+- organizers/official/: the organizers' per-task results and leaderboard of the validation split
+  (docs/data/ of serval-uni-lu/clarification-competition).
+- results/turns10/, results/holdout10/: the submitted file with up to ten questions on the
+  validation split and on the training sample, rounds.jsonl from scripts/round_eval.py.
 
-Writes figs/<name>.pdf and .svg for:
+Writes out/figs/<name>.pdf and .svg for:
   f1_question_limit   share solved, TDS and nDCG against the number of questions allowed
   f2_cost_tds         TDS against cost per task for every entry of the leaderboard
   f3_answer_length    share solved against the length of the first answer
@@ -102,9 +102,8 @@ def variant_index() -> dict:
 # ---------------------------------------------------------------------------------------------
 
 
-def holdout_curves(limit: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
-    """Solved, TDS and the share asking a k-th question on the train holdout: from its run if it
-    exists, else the placeholder."""
+def holdout_curves(limit: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Solved, TDS and the share asking a k-th question on the training sample."""
     path = ROOT / "results" / "holdout10" / "rounds.jsonl"
     if path.exists():
         rows = jsonl(path)
@@ -114,10 +113,8 @@ def holdout_curves(limit: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool
         tds = np.array([sum(r["rounds"][k]["solved"] / math.log10(10 + r["rounds"][k]["questions"]) for r in rows) / n
                         for k in ks])
         asking = np.array([sum(r["asked"] >= k for r in rows) / n for k in ks])
-        return solved, tds, asking, False
-    estimate = json.load(open(HERE / "PLACEHOLDER_holdout_estimate.json"))
-    print("WARNING: Fig. 2 shows the PLACEHOLDER estimate for the train holdout, not data")
-    return np.array(estimate["solved"]), np.array(estimate["tds"]), np.array(estimate["asking"]), True
+        return solved, tds, asking
+    raise FileNotFoundError(path)
 
 
 def f1_question_limit(rounds: list[dict]) -> None:
@@ -130,7 +127,7 @@ def f1_question_limit(rounds: list[dict]) -> None:
     )
     asking = np.array([sum(r["asked"] >= k for r in rounds) / n for k in ks])
 
-    # SciencePlots, IEEE preset (Jonas, 2026-11-20); no LaTeX on the Mac, hence no-latex.
+    # SciencePlots, IEEE preset, with no-latex so that the figure builds without a TeX installation.
     # Top: solved and TDS, lines are labelled at their right end, and
     # markers after k = 2 are hollow because nothing changes there. Bottom: share of tasks that
     # ask a k-th question (every task asks a first one; k = 0 asks nothing).
@@ -139,8 +136,8 @@ def f1_question_limit(rounds: list[dict]) -> None:
     from matplotlib.lines import Line2D
 
     blue, orange = "#0072B2", "#E69F00"
-    h_solved, h_tds, h_asking, placeholder = holdout_curves(limit)
-    holdout = "training sample (placeholder)" if placeholder else "training sample"  # the paper's term
+    h_solved, h_tds, h_asking = holdout_curves(limit)
+    holdout = "training sample"  # the paper's term
     dashed = (0, (3, 1.6))
     with plt.style.context(["science", "ieee", "no-latex"]):
         fig, (ax, bx) = plt.subplots(2, 1, figsize=(3.5, 2.75), sharex=True,

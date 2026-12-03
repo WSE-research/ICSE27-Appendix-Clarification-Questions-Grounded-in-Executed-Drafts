@@ -1,13 +1,10 @@
 {
   "name": "g84-holdout-turns10-submitted-openrouter",
-  "suite": "suite-g84-holdout-turns10-submitted-openrouter",
-  "description": "The submitted file (d8c2047) with up to ten questions on the paper holdout: 180 task IDs of the train split, stratified like the validation split (holdout/make_holdout.py, seed 20261120), otherwise the conditions of suite g83. The train split carries no curated clarifications.",
-  "user_stories": [],
+  "description": "The submitted WSEClarifier (algorithm/wse_clarifier.py) with up to ten questions on the training sample: 180 task IDs of the train split, stratified like the validation split (results/holdout/make_holdout.py, seed 20261120), otherwise the conditions of g83-submitted-turns10-or. The train split carries no curated clarifications.",
   "started_at": "2026-11-20T15:29:48+0000",
-  "host": "16796ea7273a",
   "mode": "online",
   "algorithm": {
-    "path": "lab/algorithms/wse_clarifier_submitted_d8c2047.py",
+    "path": "algorithm/wse_clarifier.py",
     "class": null,
     "file_sha256": "7a322b1d89a4b2ee698398a8d9fbed7a2d25f619ee598368e1d1910f426f59dd",
     "prompt_version": null,
@@ -231,9 +228,7 @@
     "enabled": false
   },
   "code_versions": {
-    "lab_git_sha": "27af8ad16f37",
-    "upstream_git_sha": "1450e080eab7eeaba9874b65a2e3839f97390344",
-    "image": "unknown"
+    "organizers_repository_commit": "1450e080eab7eeaba9874b65a2e3839f97390344"
   },
   "limits": {
     "context_window_required": null,
@@ -246,8 +241,8 @@
   },
   "evaluation": {
     "evaluator": "clarify.runtime EvalPlus evaluator (official test construction)",
-    "execution": "lab.sandbox subprocess: {'timeout': 30, 'memory_bytes': 2147483648, 'max_parallel': 2}",
-    "intermediate_versions": "evaluated after each task, outside the agent loop (US-033/034)"
+    "execution": "subprocess sandbox: {'timeout': 30, 'memory_bytes': 2147483648, 'max_parallel': 2}",
+    "intermediate_versions": "evaluated after each task, outside the agent loop"
   },
   "finished_at": "2026-11-20T15:31:02+0000",
   "wall_clock_s": 74.1,

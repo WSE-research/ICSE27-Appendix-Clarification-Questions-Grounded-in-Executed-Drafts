@@ -1,24 +1,24 @@
 """Evaluate, for every task of a run with up to K questions, the code WSEClarifier would return
-under every smaller limit k = 0..K.
+under every smaller limit k = 0..K. This is how results/*/rounds.jsonl was made.
 
 Why one run suffices: the submitted algorithm decides to ask again only from what happened so
 far (`env.can_ask()` and the disagreement of its candidates), never from how many questions are
 left. A run with limit k is therefore the first k rounds of the run with limit K, and the code
 it returns is the code chosen after round min(k, questions asked).
 
-The runner already evaluates every intermediate code version, but as raw code. The submitted
+The run logs every intermediate code version in its `trace`, but as raw code. The submitted
 file returns `finish(code)`, which adds the import prelude, the call wrapper and a lowercase
 alias, so this script rebuilds exactly that string for every round and evaluates it with the
 organizers' evaluator, as the official run does.
 
-Runs inside the lab image (clarification-lab:local-litellm):
+Needs a checkout of the organizers' harness with its dependencies installed and Docker running
+(the evaluator executes the code in a container):
 
-    docker run --rm -v <runs>:/runs -v <this file>:/opt/lab/round_eval.py:ro \
-        -v <submitted file>:/opt/lab/lab/algorithms/wse_clarifier_submitted_d8c2047.py:ro \
-        clarification-lab:local-litellm python -u /opt/lab/round_eval.py \
-        /runs/turns10/runs/g83-submitted-turns10-or/results.jsonl /runs/turns10/rounds.jsonl
-
-A third argument selects the split (default val; the train holdout uses train).
+    python scripts/round_eval.py <harness checkout> \
+        results/turns10/runs/g83-submitted-turns10-or/results.jsonl turns10-rounds.jsonl val
+    python scripts/round_eval.py <harness checkout> \
+        results/holdout10/runs/g84-holdout-turns10-submitted-openrouter/results.jsonl \
+        holdout10-rounds.jsonl train
 """
 
 from __future__ import annotations
@@ -29,16 +29,11 @@ import json
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-from lab import sandbox
-from lab.runner import evaluator_for, load_benchmark
-
-# Same code execution as the run itself: subprocesses instead of the SDK's Docker calls.
-sandbox.install()
-
-UPSTREAM = os.environ.get("UPSTREAM_DIR", "/opt/upstream")
-ALGORITHM = "/opt/lab/lab/algorithms/wse_clarifier_submitted_d8c2047.py"
+ALGORITHM = Path(__file__).resolve().parent.parent / "algorithm" / "wse_clarifier.py"
 LIMIT = 10
+SPLITS = {"train": "train.txt", "val": "validation.txt"}
 
 
 def load_algorithm():
@@ -60,11 +55,16 @@ def code_after(trace: list[dict], k: int, asked: int) -> tuple[int | None, str |
     return (chosen["version"], chosen["code"]) if chosen else (None, None)
 
 
-def main(results_path: str, out_path: str, split: str = "val") -> None:
+def main(harness: str, results_path: str, out_path: str, split: str = "val") -> None:
+    sys.path.insert(0, os.path.abspath(harness))
+    from clarify.data import load_split
+    from clarify.runtime import init_evalplus_evaluator
+
     module = load_algorithm()
     algorithm = module.WSEClarifier()
-    benchmark = {(e["task_id"], e["prompt"]): e for e in load_benchmark(UPSTREAM, split)}
-    evaluator = evaluator_for(split, list(benchmark.values()))
+    examples = load_split(os.path.join(harness, "data", "splits", SPLITS[split]))
+    benchmark = {(e["task_id"], e["prompt"]): e for e in examples}
+    evaluator = init_evalplus_evaluator(examples)
     rows = [json.loads(line) for line in open(results_path)]
 
     def one(row: dict) -> dict:
@@ -102,4 +102,4 @@ def main(results_path: str, out_path: str, split: str = "val") -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "val")
+    main(*sys.argv[1:5])

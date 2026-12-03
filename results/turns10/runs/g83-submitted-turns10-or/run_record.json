@@ -1,13 +1,10 @@
 {
   "name": "g83-submitted-turns10-or",
-  "suite": "suite-g83-turns10-submitted-openrouter",
-  "description": "The submitted WSEClarifier (d8c2047) with up to ten questions.",
-  "user_stories": [],
+  "description": "The submitted WSEClarifier (algorithm/wse_clarifier.py) with up to ten questions on the validation split.",
   "started_at": "2026-11-20T08:26:02+0000",
-  "host": "d799c65ad107",
   "mode": "online",
   "algorithm": {
-    "path": "lab/algorithms/wse_clarifier_submitted_d8c2047.py",
+    "path": "algorithm/wse_clarifier.py",
     "class": null,
     "file_sha256": "7a322b1d89a4b2ee698398a8d9fbed7a2d25f619ee598368e1d1910f426f59dd",
     "prompt_version": null,
@@ -48,9 +45,7 @@
     "enabled": false
   },
   "code_versions": {
-    "lab_git_sha": "27af8ad16f37",
-    "upstream_git_sha": "1450e080eab7eeaba9874b65a2e3839f97390344",
-    "image": "unknown"
+    "organizers_repository_commit": "1450e080eab7eeaba9874b65a2e3839f97390344"
   },
   "limits": {
     "context_window_required": null,
@@ -63,8 +58,8 @@
   },
   "evaluation": {
     "evaluator": "clarify.runtime EvalPlus evaluator (official test construction)",
-    "execution": "lab.sandbox subprocess: {'timeout': 30, 'memory_bytes': 4294967296, 'max_parallel': 6}",
-    "intermediate_versions": "evaluated after each task, outside the agent loop (US-033/034)"
+    "execution": "subprocess sandbox: {'timeout': 30, 'memory_bytes': 4294967296, 'max_parallel': 6}",
+    "intermediate_versions": "evaluated after each task, outside the agent loop"
   },
   "finished_at": "2026-11-20T09:16:03+0000",
   "wall_clock_s": 3001.0,

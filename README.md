@@ -1,6 +1,6 @@
 # Replication Package: WSEClarifier, Clarification Questions Grounded in Executed Drafts
 
-This repository contains the replication package for the solution paper *WSEClarifier: Clarification Questions Grounded in Executed Drafts*, written by team WiSE for the Clarification Challenge of the ICSE 2027 Competition Track. Every number, table and figure of the paper can be regenerated from the stored results in about two seconds, **without an API key and without running any model**.
+This is the replication package for the solution paper *WSEClarifier: Clarification Questions Grounded in Executed Drafts*, written by team WiSE for the Clarification Challenge of the ICSE 2027 Competition Track. Every number, table and figure of the paper can be regenerated from the stored results in about two seconds, **without an API key and without running any model**.
 
 WSEClarifier writes five drafts of the requested function, runs them, and asks the simulated user whether the best draft's results on a few calls are what the user intends. It turns the answer into executable checks, ranks newly written candidates by them, and asks a second question only while the candidates still behave differently. It ranked first in the organizers' validation run and ninth on their private test, for which the organizers had replaced the simulated user and revised its rating rules. The paper traces that drop to the closing sentence of the question.
 
@@ -21,7 +21,7 @@ To compare the output with a copy of the paper's LaTeX sources:
 python -I scripts/check_against_paper.py <paper sources>
 ```
 
-The check compares every macro and table file line by line, leaving out the first comment line, which names the script that wrote the file in the authors' working tree. It compares the figure as SVG without the ids and the date that matplotlib writes.
+The check compares every macro and table file line by line, leaving out the first comment line, which names the generating script and so differs between the paper's copy and this package. It compares the figure as SVG without the ids and the date that matplotlib writes.
 
 ## What the Generator Rebuilds
 
@@ -47,7 +47,7 @@ Figure 1, the overview of the system, is drawn in TikZ in the paper and not gene
 │   ├── check_against_paper.py # regenerated files against the paper's sources
 │   ├── make_paper_assets.py, private_results.py, test_logs.py, replay_macros.py, make_figures.py
 │   ├── orx_figstyle.py        # figure style and print-size audit
-│   ├── round_eval.py          # how results/*/rounds.jsonl was derived (ran in our lab image, not included)
+│   ├── round_eval.py          # how results/*/rounds.jsonl was made (needs the organizers' harness and Docker)
 │   ├── replay_run.sh          # the winner's replay on the private test (needs an API key)
 │   └── replay_rate.py         # the re-rating of our first questions (needs an API key)
 └── results/
@@ -91,4 +91,4 @@ sh scripts/replay_run.sh <harness checkout> ours clarify/algorithms/wse_clarifie
 
 ## License
 
-The code and our results are released under the MIT license (see `LICENSE`). The organizers' data and harness are under their own MIT license and are not part of this repository.
+The code and our results are released under the MIT license (see `LICENSE`). `scripts/orx_figstyle.py` comes from [alphaXiv OpenResearch](https://github.com/alphaXiv/OpenResearch) and keeps its MIT license (`scripts/LICENSE-orx_figstyle.txt`). The organizers' data and harness are under their own MIT license and are not part of this repository.

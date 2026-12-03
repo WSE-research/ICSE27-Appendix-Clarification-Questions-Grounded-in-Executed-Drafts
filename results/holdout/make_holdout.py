@@ -1,6 +1,8 @@
 """Draw the paper's holdout from the train split, composed like the validation split.
 
-    cd experiments && .venv/bin/python -I paper_assets/holdout/make_holdout.py
+    python -I results/holdout/make_holdout.py
+
+Needs the organizers' data (scripts/fetch_organizers.sh) and the evalplus package.
 
 Rules, and why:
 
@@ -17,7 +19,7 @@ Rules, and why:
 5. Fixed in advance: a fixed seed, and the manifest records the hashes of the inputs and of
    the sample, so the sample cannot be redrawn after seeing results.
 
-Writes holdout/paper_holdout.txt (task IDs) and holdout/manifest.json.
+Writes results/holdout/paper_holdout.txt (task IDs) and results/holdout/manifest.json.
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ from evalplus.data import get_mbpp_plus
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SPLITS = ROOT / "data" / "splits"
+SPLITS = ROOT / "organizers" / "data" / "splits"
 SEED = 20261120
 FACTOR = 2
 

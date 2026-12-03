@@ -1,6 +1,7 @@
 """Re-rate first questions with the organizers' new user (GPT-6-luna), with and without a swapped closing sentence.
 
-usage: python rate.py <upstream dir> <our test log .jsonl.gz> <out.jsonl>
+usage: python scripts/replay_rate.py <harness checkout at dcddf26 or later> results/private_test/wse_clarifier_results.jsonl.gz <out.jsonl>
+Needs OPENROUTER_API_KEY.
 Uses the SDK's own environment (same prompt, same parsing); no refusal model, since only the rating is needed.
 """
 import gzip, json, re, sys, os, concurrent.futures as F

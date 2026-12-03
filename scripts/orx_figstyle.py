@@ -1,10 +1,9 @@
-# Vendored from alphaXiv openresearch-cli, agent-skills/orx-figures/assets/orx_figstyle.py
-# (MIT License, snapshot 2026-08-29; see ../LICENSE-openresearch-cli.txt).
-# Kept under its upstream name so the reference documents apply verbatim.
+# Vendored from alphaXiv OpenResearch (https://github.com/alphaXiv/OpenResearch),
+# agent-skills/orx-figures/assets/orx_figstyle.py, snapshot 2026-08-29, with local changes.
+# MIT License, see LICENSE-orx_figstyle.txt next to this file.
 """Publication figure style for matplotlib.
 
-Vendor this file next to the figure scripts that import it, so a figure stays
-reproducible after the session that made it ends.
+Kept next to the figure scripts that import it, so a figure stays reproducible.
 
     from orx_figstyle import COLUMN, PALETTE, figure, save, use_style
 
@@ -75,8 +74,7 @@ _T95 = {
 # TeX/Linux clones next, and matplotlib's bundled fonts last so a script still
 # renders on a bare box.
 SANS = [
-    # Arial first: chosen in the A/B review of 2026-10-04 (sans in the figures of 82 % of the A* papers in the
-    # vault); Helvetica and its clones look the same and follow for machines without Arial.
+    # Arial first; Helvetica and its clones look the same and follow for machines without Arial.
     "Arial", "Helvetica Neue", "Helvetica",
     "TeX Gyre Heros", "Nimbus Sans", "Liberation Sans",
     "DejaVu Sans",
@@ -98,7 +96,7 @@ def _available_font(stack) -> str | None:
 
 
 def use_style(family: str = "sans") -> None:
-    """Apply the house rcParams. Call once, before creating any figure.
+    """Apply the style's rcParams. Call once, before creating any figure.
 
     Sans is the default. Pass `family="serif"` to match a serif-set document
     when the figure carries heavy math and you want it to read as part of the
@@ -121,7 +119,7 @@ def use_style(family: str = "sans") -> None:
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "svg.fonttype": "none",
-        # Sizes chosen in the A/B review of 2026-10-04 at the ACM column width: labels as large as the
+        # Sizes for a single column: labels as large as the
         # 9 pt body text, ticks one step smaller, lines heavy enough to read in print.
         "font.size": 9,
         "axes.labelsize": 9,
@@ -198,7 +196,7 @@ def _looks_numeric(label: str) -> bool:
 
 
 def _audit(fig) -> list[str]:
-    """Check a figure against the rules the references make non-negotiable."""
+    """Check a figure against the print-size rules of this style."""
     problems = []
     if mpl.rcParams["pdf.fonttype"] != 42:
         problems.append("use_style() was never called: fonts will embed as Type 3, which arXiv rejects")
@@ -405,7 +403,7 @@ def family(name: str, n: int, lightest: float = 0.55) -> list[str]:
 
 
 def fraction_axis(ax, axis: str = "y", decimals: int = 1, full: bool = True) -> None:
-    """Shares as fractions from 0 to 1 (house rule, 2026-10-04), never percent.
+    """Shares as fractions from 0 to 1, never percent.
 
     `full=True` also fixes the limits to 0..1 with ticks every 0.2, so no tick above 1.0 appears
     when headroom is added for a legend.
@@ -420,7 +418,7 @@ def fraction_axis(ax, axis: str = "y", decimals: int = 1, full: bool = True) -> 
 def entity_colors(names, path: str = "figs/colors.json") -> dict:
     """The fixed colour of every model, method or component across all figures of one paper.
 
-    House rule (2026-10-04): the same thing has the same colour in every figure. The mapping lives in
+    The same thing has the same colour in every figure. The mapping lives in
     one JSON file beside the figure scripts; a name seen for the first time gets the next palette colour
     not yet taken, and the file is written back, so later figures reuse it. Grey stays reserved for
     reference elements and is never handed out here.
