@@ -1,0 +1,35 @@
+{
+ "note": "Official passes of WSEClarifier that fail when the call wrapper (argument retries and lowercase alias) is removed. Three further tasks timed out once under amd64 emulation and passed on a rerun; they are not counted.",
+ "depends_on_wrapper": [
+  {
+   "task_id": "Mbpp/850",
+   "prompt": "Write a function to check if a triangle is possible with the given angles.\n",
+   "error": "TypeError: is_triangleexists() takes 1 positional argument but 3 were given"
+  },
+  {
+   "task_id": "Mbpp/782",
+   "prompt": "Write a python function to total numbers from parts of a group with a specific property.\n",
+   "error": "NameError: name 'odd_length_sum' is not defined. Did you mean: 'Odd_Length_Sum'?"
+  },
+  {
+   "task_id": "Mbpp/433",
+   "prompt": "Write a function to compare a value with a group.\n",
+   "error": "TypeError: 'int' object is not iterable"
+  },
+  {
+   "task_id": "Mbpp/471",
+   "prompt": "Write a python function to find remainder when multiplying values.\n",
+   "error": "TypeError: find_remainder() missing 1 required positional argument: 'modulus'"
+  },
+  {
+   "task_id": "Mbpp/471",
+   "prompt": "```python\nWrite a pythno function to find remainder of array multiplication divided by n.\n",
+   "error": "TypeError: find_remainder() missing 1 required positional argument: 'n'"
+  },
+  {
+   "task_id": "Mbpp/128",
+   "prompt": "Write a function to pick out words that are longer than n from a provided collection of words.\n",
+   "error": "AttributeError: 'int' object has no attribute 'split'"
+  }
+ ]
+}

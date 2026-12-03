@@ -1,0 +1,72 @@
+{
+  "name": "g83-submitted-turns10-or",
+  "suite": "suite-g83-turns10-submitted-openrouter",
+  "description": "The submitted WSEClarifier (d8c2047) with up to ten questions.",
+  "user_stories": [],
+  "started_at": "2026-11-20T08:26:02+0000",
+  "host": "d799c65ad107",
+  "mode": "online",
+  "algorithm": {
+    "path": "lab/algorithms/wse_clarifier_submitted_d8c2047.py",
+    "class": null,
+    "file_sha256": "7a322b1d89a4b2ee698398a8d9fbed7a2d25f619ee598368e1d1910f426f59dd",
+    "prompt_version": null,
+    "effective_config": {}
+  },
+  "environment": {
+    "language_model_requested": "openrouter/openai/gpt-4.1-mini",
+    "language_model_served": "openrouter/openai/gpt-4.1-mini",
+    "simulated_user_model": "openrouter/openai/gpt-4.1-mini",
+    "temperature": 0.7,
+    "simulated_user_temperature": 0.0,
+    "simulated_user_answer_parsing": "official",
+    "max_clarification_turns": 10,
+    "max_clarification_budget": 1.0,
+    "max_prompt_budget": 1.0,
+    "decision_model": null
+  },
+  "decoding": {
+    "backend": "litellm",
+    "disable_thinking": true,
+    "max_tokens_coder": 4096,
+    "max_tokens_simulated_user": 1024,
+    "request_timeout_s": 3600.0,
+    "stream": true,
+    "per_call_seed": false,
+    "run_seed": null,
+    "seed_derivation": "sha256(run_seed:task_id:prompt_hash:sample_id:role:call_index) mod 2^31-1"
+  },
+  "dataset": {
+    "split": "val",
+    "split_file_sha256": "858f4fb8450878eada158c79e978b0feaefe7ea252ebfc39c088d5ae5bf791bc",
+    "subset": null,
+    "examples": 770,
+    "task_list_sha256": "06180425a5f2e3f882ce8e39bca0d7d16f7605db2808772bdbea6c2226f4f059",
+    "clarifications_sha256": "da8e1cdec62cb313e74b65e32483a0af52af178ac946446eb99a7bac0172a288"
+  },
+  "pool": {
+    "enabled": false
+  },
+  "code_versions": {
+    "lab_git_sha": "27af8ad16f37",
+    "upstream_git_sha": "1450e080eab7eeaba9874b65a2e3839f97390344",
+    "image": "unknown"
+  },
+  "limits": {
+    "context_window_required": null,
+    "context_window_served": null,
+    "context_check": "unverified",
+    "max_output_tokens": {
+      "coder": 4096,
+      "simulated_user": 1024
+    }
+  },
+  "evaluation": {
+    "evaluator": "clarify.runtime EvalPlus evaluator (official test construction)",
+    "execution": "lab.sandbox subprocess: {'timeout': 30, 'memory_bytes': 4294967296, 'max_parallel': 6}",
+    "intermediate_versions": "evaluated after each task, outside the agent loop (US-033/034)"
+  },
+  "finished_at": "2026-11-20T09:16:03+0000",
+  "wall_clock_s": 3001.0,
+  "backend_retries": 0
+}

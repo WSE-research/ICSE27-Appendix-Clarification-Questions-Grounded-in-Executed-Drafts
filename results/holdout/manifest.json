@@ -1,0 +1,24 @@
+{
+  "seed": 20261120,
+  "factor": 2,
+  "population": {
+    "humaneval": 134,
+    "mbpp_plus": 349,
+    "mbpp_original": 565
+  },
+  "validation": {
+    "humaneval": 30,
+    "mbpp_plus": 29,
+    "mbpp_original": 31
+  },
+  "holdout": {
+    "humaneval": 60,
+    "mbpp_plus": 58,
+    "mbpp_original": 62
+  },
+  "inputs_sha256": {
+    "train.txt": "2bde75981354d38159b2b74fc66748a50c8758edca36c1c0753b01eb17cb2f78",
+    "validation.txt": "858f4fb8450878eada158c79e978b0feaefe7ea252ebfc39c088d5ae5bf791bc"
+  },
+  "holdout_sha256": "38997766f601ae0f622706a883afe40d51d7bac0791d2dcb74e1ec75be9c4eff"
+}

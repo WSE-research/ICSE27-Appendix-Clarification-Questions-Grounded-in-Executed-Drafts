@@ -1,0 +1,106 @@
+{
+  "official": {
+    "tds": 0.8433581105065748,
+    "ndcg": 0.6543958693930779,
+    "pass_at_1": 0.8909090909090909,
+    "clarification_rate": 1.0,
+    "over_asking_rate": 1.0,
+    "high_quality_clarification_rate": 0.4974025974025974,
+    "avg_cost_usd": 0.0
+  },
+  "operational": {
+    "tasks": 770,
+    "runtime_total_s": 25144.6,
+    "runtime_mean_s": 32.66,
+    "runtime_p50_s": 28.76,
+    "runtime_p95_s": 58.52,
+    "questions_mean": 1.439,
+    "questions_max": 2,
+    "usage": {
+      "coder": {
+        "calls": 14861,
+        "failed_calls": 0,
+        "tokens_in": 6736431,
+        "tokens_out": 1305908,
+        "seconds": 23307.162999999986,
+        "cost_usd": 0.0
+      },
+      "simulated_user": {
+        "calls": 1108,
+        "failed_calls": 0,
+        "tokens_in": 1289448,
+        "tokens_out": 48916,
+        "seconds": 1386.187,
+        "cost_usd": 0.0
+      }
+    },
+    "llm_calls_per_task": 20.74,
+    "api_cost_usd": 0.0,
+    "equivalent_cost_usd_gpt41mini_coder": 4.784,
+    "tasks_with_errors": 0,
+    "exceptions": 0
+  },
+  "by_rounds": [
+    {
+      "rounds": 0,
+      "tasks": 0,
+      "share": 0.0,
+      "success": 0,
+      "failure": 0,
+      "success_rate": null
+    },
+    {
+      "rounds": 1,
+      "tasks": 432,
+      "share": 0.561038961038961,
+      "success": 408,
+      "failure": 24,
+      "success_rate": 0.9444444444444444
+    },
+    {
+      "rounds": 2,
+      "tasks": 338,
+      "share": 0.43896103896103894,
+      "success": 278,
+      "failure": 60,
+      "success_rate": 0.8224852071005917
+    }
+  ],
+  "incremental_benefit": [
+    {
+      "round": 1,
+      "tasks_reaching_round": 770,
+      "initially_incorrect": 355,
+      "initially_incorrect_now_correct": 245,
+      "newly_correct_this_round": 245,
+      "regressed_this_round": 16,
+      "still_incorrect": 110
+    },
+    {
+      "round": 2,
+      "tasks_reaching_round": 338,
+      "initially_incorrect": 291,
+      "initially_incorrect_now_correct": 235,
+      "newly_correct_this_round": 36,
+      "regressed_this_round": 5,
+      "still_incorrect": 56
+    }
+  ],
+  "repair": {
+    "repairs": 0,
+    "tasks_with_repair": 0,
+    "repairs_fixed": 0,
+    "repairs_broke": 0,
+    "repairs_kept_correct": 0,
+    "repairs_kept_incorrect": 0
+  },
+  "decisions": {},
+  "trajectories": {
+    "traced_tasks": 770,
+    "initially_correct": 415,
+    "ever_correct": 693,
+    "final_correct": 686,
+    "tasks_with_regression": 28,
+    "correct_then_lost": 15
+  }
+}

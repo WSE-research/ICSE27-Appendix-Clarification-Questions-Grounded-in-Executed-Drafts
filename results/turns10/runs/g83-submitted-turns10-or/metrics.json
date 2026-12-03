@@ -1,0 +1,242 @@
+{
+  "official": {
+    "tds": 0.8285478395115882,
+    "ndcg": 0.6111712300518701,
+    "pass_at_1": 0.8818181818181818,
+    "clarification_rate": 1.0,
+    "over_asking_rate": 1.0,
+    "high_quality_clarification_rate": 0.4155844155844156,
+    "avg_cost_usd": 0.0
+  },
+  "operational": {
+    "tasks": 770,
+    "runtime_total_s": 33787.2,
+    "runtime_mean_s": 43.88,
+    "runtime_p50_s": 31.42,
+    "runtime_p95_s": 115.99,
+    "questions_mean": 1.756,
+    "questions_max": 10,
+    "usage": {
+      "coder": {
+        "calls": 16791,
+        "failed_calls": 0,
+        "tokens_in": 9754899,
+        "tokens_out": 1892701,
+        "seconds": 31546.318999999996,
+        "cost_usd": 0.0
+      },
+      "simulated_user": {
+        "calls": 1352,
+        "failed_calls": 0,
+        "tokens_in": 1763400,
+        "tokens_out": 61201,
+        "seconds": 1731.5950000000016,
+        "cost_usd": 0.0
+      }
+    },
+    "llm_calls_per_task": 23.56,
+    "api_cost_usd": 0.0,
+    "equivalent_cost_usd_gpt41mini_coder": 6.9303,
+    "tasks_with_errors": 1,
+    "exceptions": 0
+  },
+  "by_rounds": [
+    {
+      "rounds": 0,
+      "tasks": 0,
+      "share": 0.0,
+      "success": 0,
+      "failure": 0,
+      "success_rate": null
+    },
+    {
+      "rounds": 1,
+      "tasks": 409,
+      "share": 0.5311688311688312,
+      "success": 371,
+      "failure": 38,
+      "success_rate": 0.9070904645476773
+    },
+    {
+      "rounds": 2,
+      "tasks": 273,
+      "share": 0.35454545454545455,
+      "success": 245,
+      "failure": 28,
+      "success_rate": 0.8974358974358975
+    },
+    {
+      "rounds": 3,
+      "tasks": 45,
+      "share": 0.05844155844155844,
+      "success": 35,
+      "failure": 10,
+      "success_rate": 0.7777777777777778
+    },
+    {
+      "rounds": 4,
+      "tasks": 18,
+      "share": 0.023376623376623377,
+      "success": 11,
+      "failure": 7,
+      "success_rate": 0.6111111111111112
+    },
+    {
+      "rounds": 5,
+      "tasks": 7,
+      "share": 0.00909090909090909,
+      "success": 5,
+      "failure": 2,
+      "success_rate": 0.7142857142857143
+    },
+    {
+      "rounds": 6,
+      "tasks": 3,
+      "share": 0.003896103896103896,
+      "success": 2,
+      "failure": 1,
+      "success_rate": 0.6666666666666666
+    },
+    {
+      "rounds": 7,
+      "tasks": 3,
+      "share": 0.003896103896103896,
+      "success": 2,
+      "failure": 1,
+      "success_rate": 0.6666666666666666
+    },
+    {
+      "rounds": 8,
+      "tasks": 2,
+      "share": 0.0025974025974025974,
+      "success": 0,
+      "failure": 2,
+      "success_rate": 0.0
+    },
+    {
+      "rounds": 9,
+      "tasks": 0,
+      "share": 0.0,
+      "success": 0,
+      "failure": 0,
+      "success_rate": null
+    },
+    {
+      "rounds": 10,
+      "tasks": 10,
+      "share": 0.012987012987012988,
+      "success": 8,
+      "failure": 2,
+      "success_rate": 0.8
+    }
+  ],
+  "incremental_benefit": [
+    {
+      "round": 1,
+      "tasks_reaching_round": 770,
+      "initially_incorrect": 377,
+      "initially_incorrect_now_correct": 261,
+      "newly_correct_this_round": 261,
+      "regressed_this_round": 17,
+      "still_incorrect": 116
+    },
+    {
+      "round": 2,
+      "tasks_reaching_round": 361,
+      "initially_incorrect": 315,
+      "initially_incorrect_now_correct": 267,
+      "newly_correct_this_round": 36,
+      "regressed_this_round": 5,
+      "still_incorrect": 48
+    },
+    {
+      "round": 3,
+      "tasks_reaching_round": 88,
+      "initially_incorrect": 78,
+      "initially_incorrect_now_correct": 53,
+      "newly_correct_this_round": 4,
+      "regressed_this_round": 4,
+      "still_incorrect": 25
+    },
+    {
+      "round": 4,
+      "tasks_reaching_round": 43,
+      "initially_incorrect": 37,
+      "initially_incorrect_now_correct": 24,
+      "newly_correct_this_round": 4,
+      "regressed_this_round": 0,
+      "still_incorrect": 13
+    },
+    {
+      "round": 5,
+      "tasks_reaching_round": 25,
+      "initially_incorrect": 21,
+      "initially_incorrect_now_correct": 12,
+      "newly_correct_this_round": 1,
+      "regressed_this_round": 3,
+      "still_incorrect": 9
+    },
+    {
+      "round": 6,
+      "tasks_reaching_round": 18,
+      "initially_incorrect": 15,
+      "initially_incorrect_now_correct": 9,
+      "newly_correct_this_round": 1,
+      "regressed_this_round": 0,
+      "still_incorrect": 6
+    },
+    {
+      "round": 7,
+      "tasks_reaching_round": 15,
+      "initially_incorrect": 13,
+      "initially_incorrect_now_correct": 8,
+      "newly_correct_this_round": 1,
+      "regressed_this_round": 0,
+      "still_incorrect": 5
+    },
+    {
+      "round": 8,
+      "tasks_reaching_round": 12,
+      "initially_incorrect": 10,
+      "initially_incorrect_now_correct": 5,
+      "newly_correct_this_round": 0,
+      "regressed_this_round": 1,
+      "still_incorrect": 5
+    },
+    {
+      "round": 9,
+      "tasks_reaching_round": 10,
+      "initially_incorrect": 8,
+      "initially_incorrect_now_correct": 6,
+      "newly_correct_this_round": 1,
+      "regressed_this_round": 0,
+      "still_incorrect": 2
+    },
+    {
+      "round": 10,
+      "tasks_reaching_round": 10,
+      "initially_incorrect": 8,
+      "initially_incorrect_now_correct": 6,
+      "newly_correct_this_round": 0,
+      "regressed_this_round": 0,
+      "still_incorrect": 2
+    }
+  ],
+  "repair": {
+    "repairs": 0,
+    "tasks_with_repair": 0,
+    "repairs_fixed": 0,
+    "repairs_broke": 0,
+    "repairs_kept_correct": 0,
+    "repairs_kept_incorrect": 0
+  },
+  "decisions": {},
+  "trajectories": {
+    "traced_tasks": 770,
+    "initially_correct": 393,
+    "ever_correct": 694,
+    "final_correct": 679,
+    "tasks_with_regression": 38,
+    "correct_then_lost": 20
+  }
+}
